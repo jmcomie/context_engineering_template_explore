@@ -12,14 +12,22 @@ authors = [
 readme = "README.md"
 requires-python = "==3.13.*"
 license = "bsd-3-clause"
-dependencies = []
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.0",
+]
 
 [project.urls]
 Documentation = "https://qte77.github.io/context-engineering-template/"
 
 [dependency-groups]
-dev = []
-test = []
+dev = [
+    "mypy>=1.8.0",
+]
+test = [
+    "pytest>=8.4.1",
+    "pytest-asyncio>=0.21.0",
+]
 docs = [
     "griffe>=1.5.1",
     "mkdocs>=1.6.1",
@@ -44,6 +52,7 @@ include = ["/README.md", "/Makefile", "/tests"]
 [tool.ruff]
 target-version = "py313"
 src = ["src", "tests"]
+exclude = ["examples/", "test_integration.py"]
 
 [tool.ruff.format]
 docstring-code-format = true
@@ -81,11 +90,10 @@ show_error_codes = true
 namespace_packages = true
 explicit_package_bases = true
 mypy_path = "src"
+plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-markers"
-# "function", "class", "module", "package", "session"
-asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["src"]
 testpaths = ["tests/"]
 

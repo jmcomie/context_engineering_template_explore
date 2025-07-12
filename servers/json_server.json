@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "json_server": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
+      "env": {
+        "DEBUG": "true"
+      }
+    }
+  }
+}

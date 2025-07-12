@@ -4,7 +4,7 @@
 
 .SILENT:
 .ONESHELL:
-.PHONY: all setup_python_claude setup_dev setup_prod setup_claude_code prp_gen_claude prp_exe_claude ruff test_all check_types coverage_all output_unset_app_env_sh run_example_gui run_example_server run_example_client help
+.PHONY: all setup_python_claude setup_dev setup_prod setup_claude_code prp_gen_claude prp_exe_claude ruff test_all test_mcp_api check_types coverage_all output_unset_app_env_sh run_example_gui run_example_server run_example_client help
 .DEFAULT_GOAL := help
 
 
@@ -115,6 +115,10 @@ test_all:  ## Run all tests
 	uv run pytest
 
 
+test_mcp_api:  ## Run MCP Server API tests
+	uv run pytest tests/test_mcp_server_api/ -v
+
+
 coverage_all:  ## Get test coverage
 	uv run coverage run -m pytest || true
 	uv run coverage report -m
@@ -126,7 +130,6 @@ check_types:  ## Check for static typing errors
 
 # MARK: run
 
-
 run_example_gui:  ## Launch MCP server-client example GUI
 	unset VIRTUAL_ENV && $(MAKE) -C $(EXAMPLES_PATH) run_gui
 
@@ -136,7 +139,6 @@ run_example_server:  ## Run MCP server-client example server
 run_example_client:  ## Run MCP server-client example client
 	unset VIRTUAL_ENV && $(MAKE) -C $(EXAMPLES_PATH) run_client ARGS="$(ARGS)"
 
-
 # MARK: help
 
 
@@ -144,11 +146,12 @@ run_example_client:  ## Run MCP server-client example client
 help:  ## Displays this message with available recipes
 	echo "Usage: make [recipe]"
 	echo "Recipes:"
-	awk '/^[a-zA-Z0-9_-]+:.*?##/ {
-		helpMessage = match($$0, /## (.*)/)
-		if (helpMessage) {
-			recipe = $$1
-			sub(/:/, "", recipe)
-			printf "  \033[36m%-20s\033[0m %s\n", recipe, substr($$0, RSTART + 3, RLENGTH)
-		}
+	awk '/^[a-zA-Z0-9_-]+:.*?##/ { \
+		helpMessage = match($$0, /## (.*)/); \
+		if (helpMessage) { \
+			recipe = $$1; \
+			sub(/:/, "", recipe); \
+			printf "  \033[36m%-20s\033[0m %s\n", recipe, substr($$0, RSTART + 3, RLENGTH); \
+		} \
 	}' $(MAKEFILE_LIST)
+

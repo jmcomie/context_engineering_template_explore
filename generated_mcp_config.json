@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "another_server": {
+      "command": "/Users/justinmcomie/Projects/context_engineering_template_explore/.venv/bin/python",
+      "args": [
+        "/Users/justinmcomie/Projects/context_engineering_template_explore/servers/another_server/main.py"
+      ],
+      "env": null
+    },
+    "json_server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/tmp"
+      ],
+      "env": {
+        "DEBUG": "true"
+      }
+    }
+  }
+}
