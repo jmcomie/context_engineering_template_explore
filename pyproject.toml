@@ -28,7 +28,7 @@ docs = [
     "mkdocs-literate-nav>=0.6.1",
     "mkdocs-material>=9.5.44",
     "mkdocs-section-index>=0.3.8",
-    "mkdocstrings[python]>=0.27.0",
+    "mkdocstrings[python]>=1.0.3",
 ]
 
 [tool.uv]
